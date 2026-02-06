@@ -1,0 +1,16 @@
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/CMakeFiles/main_app.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/CMakeFiles/test_app.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/CMakeFiles/coverage_html.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/CMakeFiles/INSTALL.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/CMakeFiles/ZERO_CHECK.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/CMakeFiles/INSTALL.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/CMakeFiles/ALL_BUILD.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googlemock/CMakeFiles/gmock.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googlemock/CMakeFiles/INSTALL.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googlemock/CMakeFiles/ALL_BUILD.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googletest/CMakeFiles/gtest.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googletest/CMakeFiles/INSTALL.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-build/googletest/CMakeFiles/ALL_BUILD.dir

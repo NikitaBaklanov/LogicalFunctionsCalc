@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/cmake_install.cmake",
+		"C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-build/cmake_install.cmake",
+		"C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-build/googlemock/cmake_install.cmake",
+		"C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-build/googletest/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

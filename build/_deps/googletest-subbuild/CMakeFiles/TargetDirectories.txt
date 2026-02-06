@@ -1,0 +1,3 @@
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-subbuild/CMakeFiles/googletest-populate.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-subbuild/CMakeFiles/ALL_BUILD.dir
+C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/_deps/googletest-subbuild/CMakeFiles/ZERO_CHECK.dir

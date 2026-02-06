@@ -1,0 +1,21 @@
+[2025-12-13 03:12:33] [info] Start Program:
+Path:"C:\\Users\\akkfo\\OneDrive\\Desktop\\Дискретная математик\\laba_2\\build\\Debug\\test_app.exe"
+Arguments:
+Working directory: not set.
+Modules: Selected: C:\Users\akkfo\OneDrive\Desktop\Дискретная математик\laba_2\build\Debug Excluded: 
+Sources: Selected: C:\Users\akkfo\OneDrive\Desktop\Дискретная математик\laba_2\src Excluded: 
+Log Level: Normal
+Cover Children: 1
+Aggregate by file: 1
+Continue after C++ exception: 0
+Optimized build support: 0
+Export: html C:\Users\akkfo\OneDrive\Desktop\Дискретная математик\laba_2\build\coverage_report 
+Input coverage: 
+Unified diff: 
+Excluded line regular expressions: 
+Substitute pdb source paths: 
+[2025-12-13 03:12:34] [info] Module: C:\Users\akkfo\OneDrive\Desktop\Дискретная математик\laba_2\build\Debug\test_app.exe is selected because it matches selected pattern: C:\Users\akkfo\OneDrive\Desktop\Дискретная математик\laba_2\build\Debug
+[2025-12-13 03:12:34] [info] ----------------------------------------------------
+[2025-12-13 03:12:34] [info] Coverage generated in Folder C:\Users\akkfo\OneDrive\Desktop\Дискретная математик\laba_2\build\coverage_report
+[2025-12-13 03:12:34] [info] ----------------------------------------------------
+[2025-12-13 03:12:34] [info] The code coverage report is not what you expect? See the FAQ https://github.com/OpenCppCoverage/OpenCppCoverage/wiki/FAQ.

@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/googletest-populate"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/d4664cfdbf8f6ace466046303b120a21/googletest-populate.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/2a149bcdb10003ac9179d5bec21b8a8f/googletest-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/akkfo/OneDrive/Desktop/\u0414\u0438\u0441\u043a\u0440\u0435\u0442\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a/laba_2/build/_deps/googletest-subbuild/CMakeFiles/48db860548738c92499873f9c5592ba4/googletest-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"googletest-populate"
+		],
+		"name" : "googletest-populate"
+	}
+}

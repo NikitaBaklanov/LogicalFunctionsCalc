@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>logic_formula.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+ï»¿#include "logic_formula.h"
+#include &lt;iostream&gt;
+#include &lt;random&gt;
+
+using namespace std;
+
+// ÐÑÐµÐ¾Ð±ÑÐ°Ð·Ð¾Ð²Ð°Ð½Ð¸Ðµ ÑÐ¸ÑÐ»Ð° Ð² Ð´Ð²Ð¾Ð¸ÑÐ½ÑÐ¹ Ð²ÐµÐºÑÐ¾Ñ
+<span style = "background-color:#dfd">vector&lt;bool&gt; LogicFormula::toBinary(int num, int size) {
+    vector&lt;bool&gt; res(size);
+    for (int i = 0; i &lt; size; i++) {
+        res[size - 1 - i] = num % 2;
+        num /= 2;
+    }
+    return res;
+}</span>
+
+// ÐÐ¾Ð»ÑÑÐµÐ½Ð¸Ðµ Ð¿ÐµÑÐµÐ¼ÐµÐ½Ð½Ð¾Ð¹ Ñ Ð¾ÑÑÐ¸ÑÐ°Ð½Ð¸ÐµÐ¼ Ð¸Ð»Ð¸ Ð±ÐµÐ·
+<span style = "background-color:#dfd">string LogicFormula::getVar(int idx, bool neg) {
+    return neg ? "!" + string(1, vars[idx]) : string(1, vars[idx]);
+}</span>
+
+// Ð£Ð¿ÑÐ¾ÑÐµÐ½Ð¸Ðµ ÐÐÐÐ¤ Ð¼ÐµÑÐ¾Ð´Ð¾Ð¼ ÐÐ²Ð°Ð¹Ð½Ð°
+<span style = "background-color:#dfd">vector&lt;string&gt; LogicFormula::simplifyMDNF(const vector&lt;string&gt;&amp; minterms) {
+    cout &lt;&lt; "\n=== Ð£ÐÐ ÐÐ©ÐÐÐÐ ÐÐÐÐ¤ ÐÐÐ¢ÐÐÐÐ ÐÐÐÐÐÐ ===\n";</span>
+
+<span style = "background-color:#dfd">    if (minterms.empty()) {</span>
+<span style = "background-color:#fdd">        cout &lt;&lt; "ÐÐ¸Ð½ÑÐµÑÐ¼Ñ Ð¾ÑÑÑÑÑÑÐ²ÑÑÑ.\n";
+        return {};</span>
+    }
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "ÐÑÑÐ¾Ð´Ð½ÑÐµ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ñ (" &lt;&lt; minterms.size() &lt;&lt; "):\n";
+    for (int i = 0; i &lt; minterms.size(); i++) {
+        cout &lt;&lt; "  M" &lt;&lt; i &lt;&lt; ": " &lt;&lt; minterms[i] &lt;&lt; endl;
+    }</span>
+
+    // ÐÑÐµÐ´ÑÑÐ°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð¾Ð² Ð² Ð²Ð¸Ð´Ðµ Ð¼Ð°ÑÐ¾Ðº
+<span style = "background-color:#dfd">    vector&lt;pair&lt;int, int&gt;&gt; terms; // {Ð¼Ð°ÑÐºÐ°, Ð¼Ð°ÑÐºÐ° Ð¾ÑÑÐ¸ÑÐ°Ð½Ð¸Ð¹}
+    for (const auto&amp; term : minterms) {
+        int mask = 0, neg_mask = 0;
+        for (int i = 0; i &lt; n; i++) {
+            if (term.find(vars[i]) != string::npos) {
+                mask |= (1 &lt;&lt; (n - 1 - i));
+                if (term.find("!" + string(1, vars[i])) != string::npos) {
+                    neg_mask |= (1 &lt;&lt; (n - 1 - i));</span>
+                }
+            }
+<span style = "background-color:#dfd">        }
+        terms.push_back({ mask, neg_mask });
+    }</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐÑÐµÐ´ÑÑÐ°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð² Ð²Ð¸Ð´Ðµ Ð¼Ð°ÑÐ¾Ðº:\n";
+    for (int i = 0; i &lt; terms.size(); i++) {
+        cout &lt;&lt; "  M" &lt;&lt; i &lt;&lt; ": mask=";</span>
+        // ÐÑÐ²Ð¾Ð´ Ð¼Ð°ÑÐºÐ¸ Ð² Ð´Ð²Ð¾Ð¸ÑÐ½Ð¾Ð¼ Ð²Ð¸Ð´Ðµ
+<span style = "background-color:#dfd">        for (int j = 0; j &lt; n; j++) {
+            bool has_var = terms[i].first &amp; (1 &lt;&lt; (n - 1 - j));
+            bool neg = terms[i].second &amp; (1 &lt;&lt; (n - 1 - j));
+            if (has_var) {
+                cout &lt;&lt; (neg ? "0" : "1");
+            }</span>
+            else {
+<span style = "background-color:#fdd">                cout &lt;&lt; "-";</span>
+            }
+<span style = "background-color:#dfd">        }
+        cout &lt;&lt; " (ÑÐµÑÐ¼: " &lt;&lt; minterms[i] &lt;&lt; ")" &lt;&lt; endl;
+    }</span>
+
+    // ÐÐ¾Ð¸ÑÐº Ð¾Ð±ÑÐ¸Ñ Ð¸Ð¼Ð¿Ð»Ð¸ÐºÐ°Ð½Ñ
+<span style = "background-color:#dfd">    vector&lt;string&gt; result;
+    vector&lt;bool&gt; used(minterms.size(), false);
+    bool found_simplification = false;</span>
+
+<span style = "background-color:#dfd">    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "\nÐÐ¾Ð¿ÑÑÐºÐ° Ð¸ÑÐºÐ»ÑÑÐ¸ÑÑ Ð¿ÐµÑÐµÐ¼ÐµÐ½Ð½ÑÑ " &lt;&lt; vars[i] &lt;&lt; ":\n";
+        map&lt;pair&lt;int, int&gt;, int&gt; count_map;</span>
+
+        // Ð¡Ð¾Ð·Ð´Ð°ÐµÐ¼ Ð½Ð¾Ð²ÑÐµ Ð¼Ð°ÑÐºÐ¸ Ð±ÐµÐ· Ð¿ÐµÑÐµÐ¼ÐµÐ½Ð½Ð¾Ð¹ i
+<span style = "background-color:#dfd">        for (const auto&amp; term : terms) {
+            int new_mask = term.first &amp; ~(1 &lt;&lt; (n - 1 - i));
+            int new_neg = term.second &amp; ~(1 &lt;&lt; (n - 1 - i));
+            count_map[{new_mask, new_neg}]++;
+        }</span>
+
+        // ÐÑÐ¾Ð²ÐµÑÑÐµÐ¼, Ð¼Ð¾Ð¶Ð½Ð¾ Ð»Ð¸ Ð¸ÑÐºÐ»ÑÑÐ¸ÑÑ Ð¿ÐµÑÐµÐ¼ÐµÐ½Ð½ÑÑ i
+<span style = "background-color:#dfd">        for (const auto&amp; count_entry : count_map) {
+            auto key = count_entry.first;
+            int cnt = count_entry.second;</span>
+
+<span style = "background-color:#dfd">            if (cnt &gt;= 2) {
+                found_simplification = true;
+                cout &lt;&lt; "  V ÐÐ°Ð¹Ð´ÐµÐ½Ð¾ " &lt;&lt; cnt &lt;&lt; " Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð° Ñ Ð¾Ð´Ð¸Ð½Ð°ÐºÐ¾Ð²Ð¾Ð¹ Ð¼Ð°ÑÐºÐ¾Ð¹ Ð±ÐµÐ· " &lt;&lt; vars[i] &lt;&lt; ":\n";</span>
+
+                // ÐÐ°ÑÐ¾Ð´Ð¸Ð¼ Ð½Ð¾Ð¼ÐµÑÐ° Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð¾Ð², ÐºÐ¾ÑÐ¾ÑÑÐµ Ð¼Ð¾Ð¶Ð½Ð¾ Ð¾Ð±ÑÐµÐ´Ð¸Ð½Ð¸ÑÑ
+<span style = "background-color:#dfd">                vector&lt;int&gt; matching_terms;
+                for (size_t k = 0; k &lt; terms.size(); k++) {
+                    int check_mask = terms[k].first &amp; ~(1 &lt;&lt; (n - 1 - i));
+                    int check_neg = terms[k].second &amp; ~(1 &lt;&lt; (n - 1 - i));
+                    if (check_mask == key.first &amp;&amp; check_neg == key.second) {
+                        matching_terms.push_back(k);</span>
+                    }
+<span style = "background-color:#dfd">                }</span>
+
+                // ÐÑÐ²Ð¾Ð´ Ð¸Ð½ÑÐ¾ÑÐ¼Ð°ÑÐ¸Ð¸ Ð¾ ÑÐºÐ»ÐµÐ¸Ð²Ð°ÐµÐ¼ÑÑ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð°Ñ
+<span style = "background-color:#dfd">                cout &lt;&lt; "    ÐÐ¸Ð½ÑÐµÑÐ¼Ñ: ";
+                for (int k = 0; k &lt; matching_terms.size(); k++) {
+                    cout &lt;&lt; "M" &lt;&lt; matching_terms[k];
+                    if (k &lt; matching_terms.size() - 1) cout &lt;&lt; ", ";
+                }
+                cout &lt;&lt; endl;</span>
+
+                // Ð¡ÑÑÐ¾Ð¸Ð¼ ÑÐ¿ÑÐ¾ÑÐµÐ½Ð½ÑÐ¹ ÑÐµÑÐ¼
+<span style = "background-color:#dfd">                string simplified;
+                for (int j = 0; j &lt; n; j++) {
+                    if (j == i) continue;
+                    if (key.first &amp; (1 &lt;&lt; (n - 1 - j))) {
+                        bool neg = key.second &amp; (1 &lt;&lt; (n - 1 - j));
+                        if (!simplified.empty()) simplified += "&amp;";
+                        simplified += getVar(j, neg);</span>
+                    }
+<span style = "background-color:#dfd">                }</span>
+
+<span style = "background-color:#dfd">                if (!simplified.empty()) {
+                    cout &lt;&lt; "    ÐÐ¾Ð»ÑÑÐµÐ½ Ð¸Ð¼Ð¿Ð»Ð¸ÐºÐ°Ð½Ñ: " &lt;&lt; simplified &lt;&lt; endl;
+                    result.push_back(simplified);</span>
+
+                    // ÐÐ¾Ð¼ÐµÑÐ°ÐµÐ¼ Ð¸ÑÐ¿Ð¾Ð»ÑÐ·Ð¾Ð²Ð°Ð½Ð½ÑÐµ ÑÐµÑÐ¼Ñ
+<span style = "background-color:#dfd">                    for (size_t k = 0; k &lt; terms.size(); k++) {
+                        int check_mask = terms[k].first &amp; ~(1 &lt;&lt; (n - 1 - i));
+                        int check_neg = terms[k].second &amp; ~(1 &lt;&lt; (n - 1 - i));
+                        if (check_mask == key.first &amp;&amp; check_neg == key.second) {
+                            used[k] = true;</span>
+                        }
+<span style = "background-color:#dfd">                    }</span>
+                }
+<span style = "background-color:#dfd">            }
+        }</span>
+
+<span style = "background-color:#dfd">        if (!found_simplification) {</span>
+<span style = "background-color:#fdd">            cout &lt;&lt; "  X ÐÐµ ÑÐ´Ð°Ð»Ð¾ÑÑ Ð¸ÑÐºÐ»ÑÑÐ¸ÑÑ Ð¿ÐµÑÐµÐ¼ÐµÐ½Ð½ÑÑ " &lt;&lt; vars[i] &lt;&lt; endl;</span>
+        }
+<span style = "background-color:#dfd">    }</span>
+
+    // ÐÐ¾Ð±Ð°Ð²Ð»ÑÐµÐ¼ Ð½ÐµÐ¸ÑÐ¿Ð¾Ð»ÑÐ·Ð¾Ð²Ð°Ð½Ð½ÑÐµ ÑÐµÑÐ¼Ñ
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐÐµÐ¸ÑÐ¿Ð¾Ð»ÑÐ·Ð¾Ð²Ð°Ð½Ð½ÑÐµ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ñ:\n";
+    for (size_t i = 0; i &lt; minterms.size(); i++) {
+        if (!used[i]) {</span>
+<span style = "background-color:#fdd">            cout &lt;&lt; "  M" &lt;&lt; i &lt;&lt; ": " &lt;&lt; minterms[i] &lt;&lt; endl;
+            result.push_back(minterms[i]);</span>
+        }
+<span style = "background-color:#dfd">    }</span>
+
+    // Ð£Ð´Ð°Ð»ÑÐµÐ¼ Ð´ÑÐ±Ð»Ð¸ÐºÐ°ÑÑ
+<span style = "background-color:#dfd">    set&lt;string&gt; unique_terms(result.begin(), result.end());
+    vector&lt;string&gt; final_result(unique_terms.begin(), unique_terms.end());</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐÑÐ¾Ð³Ð¾Ð²ÑÐµ Ð¸Ð¼Ð¿Ð»Ð¸ÐºÐ°Ð½ÑÑ (" &lt;&lt; final_result.size() &lt;&lt; "):\n";
+    for (int i = 0; i &lt; final_result.size(); i++) {
+        cout &lt;&lt; "  I" &lt;&lt; i &lt;&lt; ": " &lt;&lt; final_result[i] &lt;&lt; endl;
+    }</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "=== ÐÐÐÐÐ Ð¨ÐÐÐ Ð£ÐÐ ÐÐ©ÐÐÐÐ ÐÐÐÐ¤ ===\n";
+    return final_result;
+}</span>
+
+<span style = "background-color:#dfd">LogicFormula::LogicFormula(int numVars) : n(numVars) {
+    vars = { 'x', 'y', 'z', 'u', 'v' };
+}</span>
+
+// Ð£ÑÑÐ°Ð½Ð¾Ð²ÐºÐ° ÑÐ°Ð±Ð»Ð¸ÑÑ Ð¸ÑÑÐ¸Ð½Ð½Ð¾ÑÑÐ¸ Ð²ÑÑÑÐ½ÑÑ
+<span style = "background-color:#dfd">void LogicFormula::setTableManually() {
+    cout &lt;&lt; "\n=== Ð Ð£Ð§ÐÐÐ ÐÐÐÐ Ð¢ÐÐÐÐÐ¦Ð« ÐÐ¡Ð¢ÐÐÐÐÐ¡Ð¢Ð ===\n";
+    cout &lt;&lt; "ÐÐ²ÐµÐ´Ð¸ÑÐµ ÑÐ°Ð±Ð»Ð¸ÑÑ Ð¸ÑÑÐ¸Ð½Ð½Ð¾ÑÑÐ¸ (" &lt;&lt; (1 &lt;&lt; n) &lt;&lt; " ÑÑÑÐ¾Ðº):\n";
+    cout &lt;&lt; "Ð¤Ð¾ÑÐ¼Ð°Ñ: ";
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; vars[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "f\n";</span>
+
+<span style = "background-color:#dfd">    table.clear();</span>
+
+<span style = "background-color:#dfd">    for (int i = 0; i &lt; (1 &lt;&lt; n); i++) {
+        vector&lt;bool&gt; row(n + 1);
+        cout &lt;&lt; "Ð¡ÑÑÐ¾ÐºÐ° " &lt;&lt; (i + 1) &lt;&lt; " (";</span>
+        // ÐÐ¾ÐºÐ°Ð·ÑÐ²Ð°ÐµÐ¼ Ð´Ð²Ð¾Ð¸ÑÐ½Ð¾Ðµ Ð¿ÑÐµÐ´ÑÑÐ°Ð²Ð»ÐµÐ½Ð¸Ðµ
+<span style = "background-color:#dfd">        vector&lt;bool&gt; bin = toBinary(i, n);
+        for (bool b : bin) cout &lt;&lt; b;
+        cout &lt;&lt; "): ";</span>
+
+<span style = "background-color:#dfd">        for (int j = 0; j &lt; n; j++) {</span>
+            int val;
+<span style = "background-color:#dfd">            cin &gt;&gt; val;
+            row[j] = val;
+        }</span>
+        int result;
+<span style = "background-color:#dfd">        cin &gt;&gt; result;
+        row[n] = result;
+        table.push_back(row);</span>
+
+        // ÐÑÐ²Ð¾Ð´ Ð²Ð²ÐµÐ´ÐµÐ½Ð½Ð¾Ð¹ ÑÑÑÐ¾ÐºÐ¸ Ð´Ð»Ñ Ð¿ÑÐ¾Ð²ÐµÑÐºÐ¸
+<span style = "background-color:#dfd">        cout &lt;&lt; "  -&gt; ÐÐ°Ð¿Ð¸ÑÐ°Ð½Ð¾: ";
+        for (int j = 0; j &lt; n; j++) cout &lt;&lt; row[j] &lt;&lt; " ";
+        cout &lt;&lt; "| f = " &lt;&lt; row[n] &lt;&lt; endl;
+    }
+    cout &lt;&lt; "=== Ð¢ÐÐÐÐÐ¦Ð ÐÐÐÐÐÐÐ ===\n";
+}</span>
+
+// ÐÐµÐ½ÐµÑÐ°ÑÐ¸Ñ ÑÐ»ÑÑÐ°Ð¹Ð½Ð¾Ð¹ ÑÐ°Ð±Ð»Ð¸ÑÑ Ð¸ÑÑÐ¸Ð½Ð½Ð¾ÑÑÐ¸
+<span style = "background-color:#dfd">void LogicFormula::setTableRandom() {
+    cout &lt;&lt; "\n=== ÐÐÐÐÐ ÐÐ¦ÐÐ¯ Ð¡ÐÐ£Ð§ÐÐÐÐÐ Ð¢ÐÐÐÐÐ¦Ð« ===\n";</span>
+    random_device rd;
+<span style = "background-color:#dfd">    mt19937 gen(rd());
+    bernoulli_distribution dist(0.5);</span>
+
+<span style = "background-color:#dfd">    table.clear();
+    cout &lt;&lt; "Ð¡Ð³ÐµÐ½ÐµÑÐ¸ÑÐ¾Ð²Ð°Ð½Ð½Ð°Ñ ÑÐ°Ð±Ð»Ð¸ÑÐ° Ð¸ÑÑÐ¸Ð½Ð½Ð¾ÑÑÐ¸:\n";
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; vars[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "f\n";</span>
+
+<span style = "background-color:#dfd">    for (int i = 0; i &lt; (1 &lt;&lt; n); i++) {
+        vector&lt;bool&gt; row = toBinary(i, n);
+        row.push_back(dist(gen));
+        table.push_back(row);</span>
+
+        // ÐÑÐ²Ð¾Ð´ Ñ Ð´Ð²Ð¾Ð¸ÑÐ½ÑÐ¼ Ð¿ÑÐµÐ´ÑÑÐ°Ð²Ð»ÐµÐ½Ð¸ÐµÐ¼
+<span style = "background-color:#dfd">        cout &lt;&lt; "  ";
+        for (int j = 0; j &lt;= n; j++) {
+            cout &lt;&lt; row[j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; "  (Ð´ÐµÑÑÑÐ¸ÑÐ½Ð¾Ðµ: " &lt;&lt; i &lt;&lt; ")\n";
+    }
+    cout &lt;&lt; "=== Ð¢ÐÐÐÐÐ¦Ð Ð¡ÐÐÐÐÐ ÐÐ ÐÐÐÐÐ ===\n";
+}</span>
+
+// ÐÑÐ²Ð¾Ð´ ÑÐ°Ð±Ð»Ð¸ÑÑ Ð¸ÑÑÐ¸Ð½Ð½Ð¾ÑÑÐ¸
+<span style = "background-color:#dfd">void LogicFormula::printTable() {
+    cout &lt;&lt; "\n=== Ð¢ÐÐÐÐÐ¦Ð ÐÐ¡Ð¢ÐÐÐÐÐ¡Ð¢Ð ===\n";
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; vars[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; "f   ÐÐµÑÑÑÐ¸ÑÐ½Ð¾Ðµ\n";</span>
+
+<span style = "background-color:#dfd">    for (int i = 0; i &lt; table.size(); i++) {
+        int decimal = 0;
+        for (int j = 0; j &lt; n; j++) {
+            cout &lt;&lt; table[i][j] &lt;&lt; " ";
+            decimal = decimal * 2 + table[i][j];
+        }
+        cout &lt;&lt; "| " &lt;&lt; table[i][n];
+        cout &lt;&lt; "   " &lt;&lt; decimal &lt;&lt; endl;
+    }
+}</span>
+
+// ÐÐ¾ÑÑÑÐ¾ÐµÐ½Ð¸Ðµ Ð¡ÐÐÐ¤
+<span style = "background-color:#dfd">string LogicFormula::buildSDNF() {
+    cout &lt;&lt; "\n=== ÐÐÐ¡Ð¢Ð ÐÐÐÐÐ Ð¡ÐÐÐ¤ ===\n";
+    vector&lt;string&gt; minterms;
+    int true_rows = 0;</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "ÐÐ¾Ð¸ÑÐº ÑÑÑÐ¾Ðº, Ð³Ð´Ðµ f = 1:\n";
+    for (int row_num = 0; row_num &lt; table.size(); row_num++) {
+        const auto&amp; row = table[row_num];
+        if (row[n]) {
+            true_rows++;
+            cout &lt;&lt; "  Ð¡ÑÑÐ¾ÐºÐ° " &lt;&lt; row_num &lt;&lt; " (";
+            for (int j = 0; j &lt; n; j++) cout &lt;&lt; row[j];
+            cout &lt;&lt; "): f = 1 -&gt; ÑÑÑÐ¾Ð¸Ð¼ ÐºÐ¾Ð½ÑÑÐ½ÐºÑÐ¸Ñ:\n    ";</span>
+
+<span style = "background-color:#dfd">            string term;
+            for (int i = 0; i &lt; n; i++) {
+                if (!term.empty()) term += "&amp;";
+                string var_part = getVar(i, !row[i]);
+                term += var_part;
+                cout &lt;&lt; var_part;
+                if (i &lt; n - 1) cout &lt;&lt; " &amp; ";
+            }
+            minterms.push_back(term);
+            cout &lt;&lt; endl;
+        }
+    }</span>
+
+<span style = "background-color:#dfd">    if (minterms.empty()) {
+        cout &lt;&lt; "ÐÐµÑ ÑÑÑÐ¾Ðº, Ð³Ð´Ðµ f = 1. Ð¡ÐÐÐ¤ = 0\n";
+        return "0";</span>
+    }
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐÐ°Ð¹Ð´ÐµÐ½Ð¾ " &lt;&lt; true_rows &lt;&lt; " ÑÑÑÐ¾Ðº Ñ f = 1\n";
+    cout &lt;&lt; "Ð¡Ð¾Ð±ÑÐ°Ð½Ð½ÑÐµ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ñ:\n";
+    for (int i = 0; i &lt; minterms.size(); i++) {
+        cout &lt;&lt; "  M" &lt;&lt; i &lt;&lt; ": " &lt;&lt; minterms[i] &lt;&lt; endl;
+    }</span>
+
+<span style = "background-color:#dfd">    string result;
+    cout &lt;&lt; "\nÐÐ±ÑÐµÐ´Ð¸Ð½ÑÐµÐ¼ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ñ Ð´Ð¸Ð·ÑÑÐ½ÐºÑÐ¸ÐµÐ¹:\n";
+    for (size_t i = 0; i &lt; minterms.size(); i++) {
+        if (i &gt; 0) {
+            result += " v ";
+            cout &lt;&lt; " v ";</span>
+        }
+<span style = "background-color:#dfd">        result += minterms[i];
+        cout &lt;&lt; minterms[i];
+    }</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\n\nÐÑÐ¾Ð³Ð¾Ð²Ð°Ñ Ð¡ÐÐÐ¤: " &lt;&lt; result &lt;&lt; endl;
+    cout &lt;&lt; "=== ÐÐÐ¡Ð¢Ð ÐÐÐÐÐ Ð¡ÐÐÐ¤ ÐÐÐÐÐ Ð¨ÐÐÐ ===\n";
+    return result;
+}</span>
+
+// ÐÐ¾ÑÑÑÐ¾ÐµÐ½Ð¸Ðµ Ð¡ÐÐÐ¤
+<span style = "background-color:#dfd">string LogicFormula::buildSKNF() {
+    cout &lt;&lt; "\n=== ÐÐÐ¡Ð¢Ð ÐÐÐÐÐ Ð¡ÐÐÐ¤ ===\n";
+    vector&lt;string&gt; maxterms;
+    int false_rows = 0;</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "ÐÐ¾Ð¸ÑÐº ÑÑÑÐ¾Ðº, Ð³Ð´Ðµ f = 0:\n";
+    for (int row_num = 0; row_num &lt; table.size(); row_num++) {
+        const auto&amp; row = table[row_num];
+        if (!row[n]) {
+            false_rows++;
+            cout &lt;&lt; "  Ð¡ÑÑÐ¾ÐºÐ° " &lt;&lt; row_num &lt;&lt; " (";
+            for (int j = 0; j &lt; n; j++) cout &lt;&lt; row[j];
+            cout &lt;&lt; "): f = 0 -&gt; ÑÑÑÐ¾Ð¸Ð¼ Ð´Ð¸Ð·ÑÑÐ½ÐºÑÐ¸Ñ:\n    (";</span>
+
+<span style = "background-color:#dfd">            string term;
+            for (int i = 0; i &lt; n; i++) {
+                if (i &gt; 0) term += " v ";
+                string var_part = getVar(i, row[i]);
+                term += var_part;
+                cout &lt;&lt; var_part;
+                if (i &lt; n - 1) cout &lt;&lt; " v ";
+            }
+            string maxterm = "(" + term + ")";
+            maxterms.push_back(maxterm);
+            cout &lt;&lt; ")\n";
+        }
+    }</span>
+
+<span style = "background-color:#dfd">    if (maxterms.empty()) {
+        cout &lt;&lt; "ÐÐµÑ ÑÑÑÐ¾Ðº, Ð³Ð´Ðµ f = 0. Ð¡ÐÐÐ¤ = 1\n";
+        return "1";</span>
+    }
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐÐ°Ð¹Ð´ÐµÐ½Ð¾ " &lt;&lt; false_rows &lt;&lt; " ÑÑÑÐ¾Ðº Ñ f = 0\n";
+    cout &lt;&lt; "Ð¡Ð¾Ð±ÑÐ°Ð½Ð½ÑÐµ Ð¼Ð°ÐºÑÑÐµÑÐ¼Ñ:\n";
+    for (int i = 0; i &lt; maxterms.size(); i++) {
+        cout &lt;&lt; "  M" &lt;&lt; i &lt;&lt; ": " &lt;&lt; maxterms[i] &lt;&lt; endl;
+    }</span>
+
+<span style = "background-color:#dfd">    string result;
+    cout &lt;&lt; "\nÐÐ±ÑÐµÐ´Ð¸Ð½ÑÐµÐ¼ Ð¼Ð°ÐºÑÑÐµÑÐ¼Ñ ÐºÐ¾Ð½ÑÑÐ½ÐºÑÐ¸ÐµÐ¹:\n";
+    for (size_t i = 0; i &lt; maxterms.size(); i++) {
+        if (i &gt; 0) {
+            result += " ";
+            cout &lt;&lt; " ";</span>
+        }
+<span style = "background-color:#dfd">        result += maxterms[i];
+        cout &lt;&lt; maxterms[i];
+    }</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\n\nÐÑÐ¾Ð³Ð¾Ð²Ð°Ñ Ð¡ÐÐÐ¤: " &lt;&lt; result &lt;&lt; endl;
+    cout &lt;&lt; "=== ÐÐÐ¡Ð¢Ð ÐÐÐÐÐ Ð¡ÐÐÐ¤ ÐÐÐÐÐ Ð¨ÐÐÐ ===\n";
+    return result;
+}</span>
+
+// ÐÐ¾ÑÑÑÐ¾ÐµÐ½Ð¸Ðµ ÐÐÐÐ¤
+<span style = "background-color:#dfd">string LogicFormula::buildMDNF() {
+    cout &lt;&lt; "\n=== ÐÐÐ¡Ð¢Ð ÐÐÐÐÐ ÐÐÐÐ¤ ===\n";
+    vector&lt;string&gt; minterms;</span>
+
+    // Ð¡Ð¾Ð±Ð¸ÑÐ°ÐµÐ¼ Ð²ÑÐµ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ñ Ð¡ÐÐÐ¤
+<span style = "background-color:#dfd">    cout &lt;&lt; "Ð¡Ð±Ð¾Ñ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð¾Ð² Ð¸Ð· Ð¡ÐÐÐ¤:\n";
+    for (int row_num = 0; row_num &lt; table.size(); row_num++) {
+        const auto&amp; row = table[row_num];
+        if (row[n]) {
+            string term;
+            for (int i = 0; i &lt; n; i++) {
+                if (!term.empty()) term += "&amp;";
+                term += getVar(i, !row[i]);
+            }
+            minterms.push_back(term);
+            cout &lt;&lt; "  Ð¡ÑÑÐ¾ÐºÐ° " &lt;&lt; row_num &lt;&lt; ": " &lt;&lt; term &lt;&lt; endl;
+        }
+    }</span>
+
+<span style = "background-color:#dfd">    if (minterms.empty()) {
+        cout &lt;&lt; "ÐÐµÑ Ð¸ÑÑÐ¸Ð½Ð½ÑÑ ÑÑÑÐ¾Ðº. ÐÐÐÐ¤ = 0\n";
+        return "0";</span>
+    }
+
+<span style = "background-color:#dfd">    if (minterms.size() == (1 &lt;&lt; n)) {
+        cout &lt;&lt; "ÐÑÐµ ÑÑÑÐ¾ÐºÐ¸ Ð¸ÑÑÐ¸Ð½Ð½Ñ. ÐÐÐÐ¤ = 1\n";
+        return "1";</span>
+    }
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐÑÐµÐ³Ð¾ Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð¾Ð²: " &lt;&lt; minterms.size() &lt;&lt; endl;</span>
+
+    // Ð£Ð¿ÑÐ¾ÑÐ°ÐµÐ¼
+<span style = "background-color:#dfd">    vector&lt;string&gt; simplified = simplifyMDNF(minterms);</span>
+
+<span style = "background-color:#dfd">    if (simplified.empty()) {</span>
+<span style = "background-color:#fdd">        cout &lt;&lt; "ÐÐ¾ÑÐ»Ðµ ÑÐ¿ÑÐ¾ÑÐµÐ½Ð¸Ñ Ð½Ðµ Ð¾ÑÑÐ°Ð»Ð¾ÑÑ Ð¸Ð¼Ð¿Ð»Ð¸ÐºÐ°Ð½Ñ. ÐÐÐÐ¤ = 0\n";
+        return "0";</span>
+    }
+
+<span style = "background-color:#dfd">    string result;
+    cout &lt;&lt; "\nÐÐ±ÑÐµÐ´Ð¸Ð½ÑÐµÐ¼ Ð¸Ð¼Ð¿Ð»Ð¸ÐºÐ°Ð½ÑÑ Ð´Ð¸Ð·ÑÑÐ½ÐºÑÐ¸ÐµÐ¹:\n";
+    for (size_t i = 0; i &lt; simplified.size(); i++) {
+        if (i &gt; 0) {
+            result += " v ";
+            cout &lt;&lt; " v ";</span>
+        }
+<span style = "background-color:#dfd">        result += simplified[i];
+        cout &lt;&lt; simplified[i];
+    }</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "\n\nÐÑÐ¾Ð³Ð¾Ð²Ð°Ñ ÐÐÐÐ¤: " &lt;&lt; result &lt;&lt; endl;</span>
+
+    // Ð¡ÑÐ°Ð²Ð½ÐµÐ½Ð¸Ðµ Ñ Ð¡ÐÐÐ¤
+<span style = "background-color:#dfd">    cout &lt;&lt; "\nÐ¡ÑÐ°Ð²Ð½ÐµÐ½Ð¸Ðµ Ñ Ð¸ÑÑÐ¾Ð´Ð½Ð¾Ð¹ Ð¡ÐÐÐ¤:\n";
+    cout &lt;&lt; "  Ð¡ÐÐÐ¤: " &lt;&lt; minterms.size() &lt;&lt; " Ð¼Ð¸Ð½ÑÐµÑÐ¼Ð¾Ð²\n";
+    cout &lt;&lt; "  ÐÐÐÐ¤: " &lt;&lt; simplified.size() &lt;&lt; " Ð¸Ð¼Ð¿Ð»Ð¸ÐºÐ°Ð½ÑÐ¾Ð²\n";
+    cout &lt;&lt; "  Ð­ÐºÐ¾Ð½Ð¾Ð¼Ð¸Ñ: " &lt;&lt; (minterms.size() - simplified.size()) &lt;&lt; " ÑÐ»ÐµÐ¼ÐµÐ½ÑÐ¾Ð²\n";</span>
+
+<span style = "background-color:#dfd">    cout &lt;&lt; "=== ÐÐÐ¡Ð¢Ð ÐÐÐÐÐ ÐÐÐÐ¤ ÐÐÐÐÐ Ð¨ÐÐÐ ===\n";
+    return result;
+}</span></pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="https://github.com/OpenCppCoverage/OpenCppCoverage/releases">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

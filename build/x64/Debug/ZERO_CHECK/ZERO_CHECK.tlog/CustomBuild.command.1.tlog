@@ -1,0 +1,10 @@
+^C:\USERS\AKKFO\ONEDRIVE\DESKTOP\ДИСКРЕТНАЯ МАТЕМАТИК\LABA_2\BUILD\CMAKEFILES\1CF7875C8366FCEE12025C84819B9B98\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2" "-BC:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/Users/akkfo/OneDrive/Desktop/Дискретная математик/laba_2/build/LogicFormulaCalculator.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
